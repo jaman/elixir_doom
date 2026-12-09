@@ -3,7 +3,7 @@ defmodule ElixirDoom.Specials.Switches do
   Switches: the texture on a used line flips to its pair, and a switch that can be used
   again flips back a second later. A line that works once is marked used.
 
-  `step/3` is a `Cauldron2D.Thinkers` step for a `:button`, the timer that flips a switch
+  `step/3` is a `Cauldron.Thinkers` step for a `:button`, the timer that flips a switch
   back.
   """
 

@@ -1,6 +1,6 @@
 defmodule ElixirDoom.Specials.Sectors do
   @moduledoc """
-  Questions the level's machinery asks about sectors: their neighbours' floors,
+  Questions the level's machinery asks about sectors: their neighbors' floors,
   ceilings and lights, which sectors carry a tag, where a sector is, and the shortest
   lower texture round one.
   """
@@ -10,8 +10,8 @@ defmodule ElixirDoom.Specials.Sectors do
   alias ElixirDoom.{Assets, World}
 
   @doc "The sectors sharing a two-sided line with sector `index`, as they are now."
-  @spec neighbours(World.t(), non_neg_integer()) :: [map()]
-  def neighbours(world, index) do
+  @spec neighbors(World.t(), non_neg_integer()) :: [map()]
+  def neighbors(world, index) do
     world.noise
     |> Map.get(index, [])
     |> Enum.flat_map(fn line ->
@@ -22,7 +22,7 @@ defmodule ElixirDoom.Specials.Sectors do
     |> Enum.map(&World.sector(world, &1))
   end
 
-  @doc "The lowest ceiling round sector `index`, or its own where it has no neighbours."
+  @doc "The lowest ceiling round sector `index`, or its own where it has no neighbors."
   @spec lowest_ceiling(World.t(), non_neg_integer()) :: float()
   def lowest_ceiling(world, index), do: extreme(world, index, :ceiling, &Enum.min/1)
 
@@ -38,14 +38,14 @@ defmodule ElixirDoom.Specials.Sectors do
   @spec lowest_floor(World.t(), non_neg_integer()) :: float()
   def lowest_floor(world, index) do
     floor = World.sector(world, index).floor
-    world |> neighbours(index) |> Enum.map(& &1.floor) |> Enum.reduce(floor, &min/2)
+    world |> neighbors(index) |> Enum.map(& &1.floor) |> Enum.reduce(floor, &min/2)
   end
 
   @doc "The lowest floor round sector `index` above `height`, or `height` where there is none."
   @spec next_highest_floor(World.t(), non_neg_integer(), number()) :: number()
   def next_highest_floor(world, index, height) do
     world
-    |> neighbours(index)
+    |> neighbors(index)
     |> Enum.map(& &1.floor)
     |> Enum.filter(&(&1 > height))
     |> Enum.min(fn -> height end)
@@ -55,16 +55,16 @@ defmodule ElixirDoom.Specials.Sectors do
   @spec min_light(World.t(), non_neg_integer()) :: integer()
   def min_light(world, index) do
     light = World.sector(world, index).light
-    world |> neighbours(index) |> Enum.map(& &1.light) |> Enum.reduce(light, &min/2)
+    world |> neighbors(index) |> Enum.map(& &1.light) |> Enum.reduce(light, &min/2)
   end
 
   @doc "The brightest light round sector `index`, `0` where there is none."
   @spec max_light(World.t(), non_neg_integer()) :: integer()
   def max_light(world, index),
-    do: world |> neighbours(index) |> Enum.map(& &1.light) |> Enum.max(fn -> 0 end)
+    do: world |> neighbors(index) |> Enum.map(& &1.light) |> Enum.max(fn -> 0 end)
 
   defp extreme(world, index, key, pick) do
-    case neighbours(world, index) do
+    case neighbors(world, index) do
       [] -> Map.fetch!(World.sector(world, index), key)
       list -> list |> Enum.map(&Map.fetch!(&1, key)) |> pick.()
     end

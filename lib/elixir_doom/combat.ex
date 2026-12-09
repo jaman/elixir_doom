@@ -1,6 +1,6 @@
 defmodule ElixirDoom.Combat do
   @moduledoc """
-  Hurting and killing: damage with its knockback, armour and pain; death and what a
+  Hurting and killing: damage with its knockback, armor and pain; death and what a
   monster drops; instant-hit shots and the aim that picks their target; missiles; and
   blasts that hurt everything in sight of them.
   """

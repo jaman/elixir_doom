@@ -9,7 +9,7 @@ defmodule ElixirDoom.Render.Automap do
   alias Cauldron2D.Sectors.{Automap, Frame}
   alias ElixirDoom.{Assets, Seen}
 
-  @colours %{wall: 176, floor_step: 64, ceiling_step: 231, unseen: 99}
+  @colors %{wall: 176, floor_step: 64, ceiling_step: 231, unseen: 99}
   @arrow 209
 
   @doc "The automap of a level view, `width` by `height`, from the lines seen under `key`."
@@ -27,7 +27,7 @@ defmodule ElixirDoom.Render.Automap do
       center: {width / 2, height / 2}
     }
 
-    lines = Automap.lines(level.map, view.sectors, seen, camera, @colours, all: all?)
+    lines = Automap.lines(level.map, view.sectors, seen, camera, @colors, all: all?)
 
     Frame.new(width, height)
     |> Frame.fill(0)

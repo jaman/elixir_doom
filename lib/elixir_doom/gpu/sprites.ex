@@ -7,7 +7,7 @@ defmodule ElixirDoom.Gpu.Sprites do
 
   Each thing stands on its feet with its picture's offsets, mirrored where the view says,
   turned to face the view as Doom's sprites do, its see-through texels cut out. It
-  stands in its sector (`CauldronGPU.Instance`'s `standing`): its sector's own floor and
+  stands in its sector (`Cauldron3D.Scene.Instance`'s `standing`): its sector's own floor and
   ceiling heights do not hide it, so it shows whole where it sinks into them, while walls
   and the raised floors and lowered ceilings of other sectors in front of it do; things
   are drawn farthest first. It is lit as the software view lights it: by its sector's
@@ -23,8 +23,8 @@ defmodule ElixirDoom.Gpu.Sprites do
   """
 
   alias Cauldron2D.Sectors.Pictures
-  alias CauldronGPU.{Camera, Handle, Instance, Material, Mesh, Target, Transform}
-  alias CauldronGPU.Sectors.{Light, Live}
+  alias Cauldron3D.Scene.{Camera, Handle, Instance, Material, Mesh, Target, Transform}
+  alias Cauldron3D.Scene.Sectors.{Light, Live}
   alias ElixirDoom.Assets
   alias ElixirDoom.Gpu.Shimmer
 
@@ -40,7 +40,7 @@ defmodule ElixirDoom.Gpu.Sprites do
 
   @doc "The changes that draw `view`'s things, with the live map and the sprites to keep."
   @spec changes(map(), Live.t(), Target.t(), t() | nil, Camera.t(), look()) ::
-          {[CauldronGPU.Stream.change()], Live.t(), t()}
+          {[Cauldron3D.Scene.Stream.change()], Live.t(), t()}
   def changes(view, live, target, nil, camera, look),
     do: changes(view, live, target, %{meshes: %{}, placed: MapSet.new()}, camera, look)
 

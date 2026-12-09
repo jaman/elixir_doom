@@ -12,8 +12,8 @@ defmodule ElixirDoom.Gpu.Weapon do
   view's width across a quarter turn.
   """
 
-  alias CauldronGPU.{Camera, Handle, Instance, Mesh, Target, Transform}
-  alias CauldronGPU.Sectors.Live
+  alias Cauldron3D.Scene.{Camera, Handle, Instance, Mesh, Target, Transform}
+  alias Cauldron3D.Scene.Sectors.Live
   alias ElixirDoom.Assets
   alias ElixirDoom.Gpu.Shimmer
   alias ElixirDoom.Render.Weapon
@@ -26,7 +26,7 @@ defmodule ElixirDoom.Gpu.Weapon do
 
   @doc "The changes that draw the shimmering weapon, with the live map and the mesh handle to keep."
   @spec changes(map(), Live.t(), Target.t(), Handle.t() | nil, Camera.t(), look()) ::
-          {[CauldronGPU.Stream.change()], Live.t(), Handle.t() | nil}
+          {[Cauldron3D.Scene.Stream.change()], Live.t(), Handle.t() | nil}
   def changes(view, live, target, mesh, camera, look) do
     sprites =
       Assets.get().graphics

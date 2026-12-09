@@ -1,7 +1,7 @@
 defmodule ElixirDoom.Player do
   @moduledoc """
   A player: what they carry, how their keys move them, how high their eye sits and bobs,
-  reaching for switches and doors, taking damage through armour, and dying.
+  reaching for switches and doors, taking damage through armor, and dying.
 
   A player's state lives in the world under their id and names the thing they move as
   (`mobj`). `think/2` runs one tic of it from the keys held: `:forward`, `:back`,
@@ -357,7 +357,7 @@ defmodule ElixirDoom.Player do
   end
 
   @doc """
-  How much of `damage` gets past player `id`'s armour, and the world with the armour worn
+  How much of `damage` gets past player `id`'s armor, and the world with the armor worn
   down: `{world, damage}`.
   """
   @spec absorb(World.t(), term(), number(), map() | nil) :: {World.t(), number()}

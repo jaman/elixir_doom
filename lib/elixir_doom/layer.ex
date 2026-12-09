@@ -2,7 +2,7 @@ defmodule ElixirDoom.Layer do
   @moduledoc """
   Drawing over a finished picture: whatever a function draws onto a frame the picture's
   size is laid over the picture's RGBA, every other pixel left as it was. The function
-  is run on two frames of different colours, so a pixel it drew is known whatever colour
+  is run on two frames of different colors, so a pixel it drew is known whatever color
   it drew in. Rows it drew nothing on are copied whole.
 
       ElixirDoom.Layer.over(rgba, {width, height}, palette, &ElixirDoom.Text.draw(&1, ...))
@@ -16,7 +16,7 @@ defmodule ElixirDoom.Layer do
   def over(rgba, {width, height}, palette, draw) do
     a = width |> Frame.new(height) |> Frame.fill(0) |> draw.() |> Frame.pixels()
     b = width |> Frame.new(height) |> Frame.fill(255) |> draw.() |> Frame.pixels()
-    colours = List.to_tuple(for <<r, g, bl <- palette>>, do: <<r, g, bl, 255>>)
+    colors = List.to_tuple(for <<r, g, bl <- palette>>, do: <<r, g, bl, 255>>)
     blank_a = :binary.copy(<<0>>, width)
     blank_b = :binary.copy(<<255>>, width)
 
@@ -27,30 +27,30 @@ defmodule ElixirDoom.Layer do
 
       if row_a == blank_a and row_b == blank_b,
         do: under,
-        else: merge(under, row_a, row_b, colours, [])
+        else: merge(under, row_a, row_b, colors, [])
     end
   end
 
-  defp merge(<<>>, <<>>, <<>>, _colours, acc), do: acc |> Enum.reverse() |> IO.iodata_to_binary()
+  defp merge(<<>>, <<>>, <<>>, _colors, acc), do: acc |> Enum.reverse() |> IO.iodata_to_binary()
 
   defp merge(
          <<pixel::binary-4, under::binary>>,
          <<0, row_a::binary>>,
          <<255, row_b::binary>>,
-         colours,
+         colors,
          acc
        ),
-       do: merge(under, row_a, row_b, colours, [pixel | acc])
+       do: merge(under, row_a, row_b, colors, [pixel | acc])
 
   defp merge(
          <<_pixel::binary-4, under::binary>>,
          <<a, row_a::binary>>,
          <<b, row_b::binary>>,
-         colours,
+         colors,
          acc
        ),
-       do: merge(under, row_a, row_b, colours, [drawn(colours, a, b) | acc])
+       do: merge(under, row_a, row_b, colors, [drawn(colors, a, b) | acc])
 
-  defp drawn(colours, a, 255), do: elem(colours, a)
-  defp drawn(colours, _a, b), do: elem(colours, b)
+  defp drawn(colors, a, 255), do: elem(colors, a)
+  defp drawn(colors, _a, b), do: elem(colors, b)
 end

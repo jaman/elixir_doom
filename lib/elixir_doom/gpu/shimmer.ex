@@ -10,8 +10,8 @@ defmodule ElixirDoom.Gpu.Shimmer do
   picture's texture through that table, whose alpha cuts the shape.
   """
 
-  alias CauldronGPU.{Handle, Material, Target}
-  alias CauldronGPU.Sectors.Live
+  alias Cauldron3D.Scene.{Handle, Material, Target}
+  alias Cauldron3D.Scene.Sectors.Live
 
   @rows 200
   @maps 32

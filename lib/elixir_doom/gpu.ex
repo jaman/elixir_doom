@@ -5,7 +5,7 @@ defmodule ElixirDoom.Gpu do
 
       {changes, cache} = ElixirDoom.Gpu.draw(view, opts, target, cache, {width, height}, aspect)
 
-  The level is a `CauldronGPU.Sectors.Live` map, uploaded once per level and released
+  The level is a `Cauldron3D.Scene.Sectors.Live` map, uploaded once per level and released
   when the level changes; its doors, lifts, lights, switches and animated pictures change
   as the view's sectors and sides do. Things are upright sprites
   (`ElixirDoom.Gpu.Sprites`); the weapon, status bar, messages, automap, menus and the
@@ -14,7 +14,7 @@ defmodule ElixirDoom.Gpu do
   (`ElixirDoom.Gpu.Weapon`); the palette washes are the screen tint
   (`ElixirDoom.Gpu.Tint`); the fixed light tables of invulnerability and light
   amplification draw every picture through that table at full light. Walls and flats
-  are lit in display colour through the live map's light table, darkening with distance.
+  are lit in display color through the live map's light table, darkening with distance.
 
   The camera is the software view's: the eye's position and heading, drawn into the
   view's window above the status bar (smaller at Doom's smaller screen sizes), a
@@ -25,9 +25,9 @@ defmodule ElixirDoom.Gpu do
   `opts` are those of `ElixirDoom.Render.picture/4`.
   """
 
-  alias CauldronGPU.{Camera, Environment, Target}
-  alias CauldronGPU.Sectors
-  alias CauldronGPU.Sectors.Live
+  alias Cauldron3D.Scene.{Camera, Environment, Target}
+  alias Cauldron3D.Scene.Sectors
+  alias Cauldron3D.Scene.Sectors.Live
   alias ElixirDoom.{Assets, Graphics, Render}
   alias ElixirDoom.Gpu.{Overlay, Sprites, Tint, Weapon}
   alias ElixirDoom.Render.{Border, Layout, Wash}
@@ -42,9 +42,9 @@ defmodule ElixirDoom.Gpu do
           level: String.t() | nil,
           live: Live.t() | nil,
           sprites: Sprites.t() | nil,
-          weapon: CauldronGPU.Handle.t() | nil,
+          weapon: Cauldron3D.Scene.Handle.t() | nil,
           surroundings: {term(), term()} | nil,
-          overlay: CauldronGPU.Handle.t() | nil,
+          overlay: Cauldron3D.Scene.Handle.t() | nil,
           overlay_rgba: binary() | nil,
           tint: tuple() | nil,
           eye: {number(), number(), number()} | nil
@@ -59,7 +59,7 @@ defmodule ElixirDoom.Gpu do
           {pos_integer(), pos_integer()},
           number()
         ) ::
-          {[CauldronGPU.Stream.change()], cache()}
+          {[Cauldron3D.Scene.Stream.change()], cache()}
   def draw(view, opts, target, cache, size, aspect) do
     {opening, cache} = opening(cache)
     {world, cache} = world(view, opts, target, cache, size, aspect)
@@ -254,7 +254,7 @@ defmodule ElixirDoom.Gpu do
   defp overlay_texture(rgba) do
     {width, height} = Overlay.size()
 
-    %CauldronGPU.Texture{
+    %Cauldron3D.Scene.Texture{
       width: width,
       height: height,
       pixels: rgba,

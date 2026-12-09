@@ -24,6 +24,12 @@ sets the size itself, `png` sends each frame as a PNG (about a third smaller, fo
 over ssh, at more CPU), `swap` replaces each frame without a blank between, and `none`
 draws at the window's cells instead. The default is `native:2,swap`.
 
+Where the machine has a graphics card, it draws the picture: in the terminal, or in a
+window of its own with the picture option `window`; `software` draws without it. When
+the setup page says no graphics card renderer is built, `mix cauldron_gpu.setup` finds
+or installs what the renderer needs and builds it. Until then the picture is drawn in
+software.
+
 ## Keys
 
 | Key | Action |
@@ -68,7 +74,7 @@ A dead player presses `F` to start the level again. Between levels, `F` or `Spac
   melee and missile attacks, pain, deaths and dropped weapons
 * doors (keyed and timed), lifts, rising and falling floors, crushers, stairs, lights that
   flicker, strobe and glow, switches, teleporters, damaging floors and secrets
-* pickups — health, armour, ammunition, weapons, keys, the backpack and the power-ups,
+* pickups — health, armor, ammunition, weapons, keys, the backpack and the power-ups,
   with Doom's messages and screen flashes
 * the status bar, the automap, the intermission tallies, and the end-of-episode text
 * sound effects from the WAD, placed and panned; the music played from the WAD's MUS
@@ -78,7 +84,7 @@ A dead player presses `F` to start the level again. Between levels, `F` or `Spac
 
 * Doom II's monsters' own attacks (the arch-vile, revenant, mancubus, pain elemental and
   arachnotron do nothing when they attack) and Doom II's line specials above 104
-* the music is General MIDI played by `TuningFork`'s synthesised instruments, not the
+* the music is General MIDI played by `TuningFork`'s synthesized instruments, not the
   OPL sound of a Sound Blaster; reading the WAD's `GENMIDI` patches through an OPL
   emulator is the way to that sound
 * saving and loading games, demos and deathmatch
@@ -115,7 +121,7 @@ DOOM_WAD=path/to/DOOM1.WAD mix test
 
 Without `DOOM_WAD` the tests that play a level are skipped.
 
-## Licence
+## License
 
 GPL-2.0-or-later. Doom's source was released by id Software under the GPL in 1999; the
 state table and thing definitions here are generated from it, and the rules follow it

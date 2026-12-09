@@ -1,7 +1,7 @@
 defmodule ElixirDoom.Render.Border do
   @moduledoc """
-  Doom's screen sizes: below size 10 the view is a smaller window centred in the space
-  above the status bar, framed by the border flat and its bevelled edges.
+  Doom's screen sizes: below size 10 the view is a smaller window centered in the space
+  above the status bar, framed by the border flat and its beveled edges.
 
       {left, top, inner_width, inner_height} = ElixirDoom.Render.Border.window(8, {640, 336})
       rgba = ElixirDoom.Render.Border.rgba(graphics, {640, 336}, {left, top, inner_width, inner_height}, palette)

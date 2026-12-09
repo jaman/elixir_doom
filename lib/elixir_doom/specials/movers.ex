@@ -3,7 +3,7 @@ defmodule ElixirDoom.Specials.Movers do
   Doors, lifts, floors and ceilings moving a tic at a time, and what moving a plane does
   to the things in its sector: lifting them, stopping against them, crushing them.
 
-  `step/3` is a `Cauldron2D.Thinkers` step for a mover of kind `:door`, `:plat`, `:floor`
+  `step/3` is a `Cauldron.Thinkers` step for a mover of kind `:door`, `:plat`, `:floor`
   or `:ceiling`, answering `{:keep, mover, world}` or `{:done, world}`.
   """
 

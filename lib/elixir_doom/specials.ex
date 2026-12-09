@@ -10,8 +10,8 @@ defmodule ElixirDoom.Specials do
   `ElixirDoom.Specials.Machines`.
   """
 
+  alias Cauldron.Thinkers
   alias Cauldron2D.Sectors.Map, as: SectorMap
-  alias Cauldron2D.Thinkers
   alias ElixirDoom.{Assets, Combat, Graphics, Mobj, World}
 
   alias ElixirDoom.Specials.{
@@ -68,7 +68,7 @@ defmodule ElixirDoom.Specials do
     6 => {{:ceiling, :fast_crush_and_raise}, true},
     8 => {{:stairs, :build8}, true},
     10 => {{:plat, :down_wait_up_stay, 0}, true},
-    12 => {{:lights, :max_neighbour}, true},
+    12 => {{:lights, :max_neighbor}, true},
     13 => {{:lights, 255}, true},
     16 => {{:door, :close_30_then_open}, true},
     17 => {:strobe, true},
@@ -90,7 +90,7 @@ defmodule ElixirDoom.Specials do
     57 => {:stop_ceilings, true},
     58 => {{:floor, :raise_24}, true},
     59 => {{:floor, :raise_24_change}, true},
-    104 => {{:lights, :min_neighbour}, true},
+    104 => {{:lights, :min_neighbor}, true},
     72 => {{:ceiling, :lower_and_crush}, false},
     73 => {{:ceiling, :crush_and_raise}, false},
     74 => {:stop_ceilings, false},
@@ -98,7 +98,7 @@ defmodule ElixirDoom.Specials do
     76 => {{:door, :close_30_then_open}, false},
     77 => {{:ceiling, :fast_crush_and_raise}, false},
     79 => {{:lights, 35}, false},
-    80 => {{:lights, :max_neighbour}, false},
+    80 => {{:lights, :max_neighbor}, false},
     81 => {{:lights, 255}, false},
     82 => {{:floor, :lower_to_lowest}, false},
     83 => {{:floor, :lower}, false},

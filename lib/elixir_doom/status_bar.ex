@@ -1,7 +1,7 @@
 defmodule ElixirDoom.StatusBar do
   @moduledoc """
   Doom's status bar drawn onto a frame: ammunition, health, the weapons owned, the face,
-  armour, keys and every ammunition count, laid out as Doom lays them out across the
+  armor, keys and every ammunition count, laid out as Doom lays them out across the
   bottom 32 rows of its 320 by 200 screen and stretched to the frame.
   """
 

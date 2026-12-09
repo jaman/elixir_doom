@@ -8,7 +8,7 @@ defmodule ElixirDoom.Weapons do
   are in Doom's 320 by 200 screen: the weapon is up at `32` and down at `128`.
   """
 
-  alias Cauldron2D.States
+  alias Cauldron.States
   alias ElixirDoom.{Combat, Enemy, Info, Mobj, Player, Tables, World}
 
   @top 32.0

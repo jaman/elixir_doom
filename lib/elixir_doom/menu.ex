@@ -19,7 +19,7 @@ defmodule ElixirDoom.Menu do
   answer that they are not part of this game.
   """
 
-  alias Cauldron2D.Input
+  alias Cauldron.Input
   alias ElixirDoom.Assets
 
   defstruct page: :main,

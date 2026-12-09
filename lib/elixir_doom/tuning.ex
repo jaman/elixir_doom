@@ -1,6 +1,6 @@
 defmodule ElixirDoom.Tuning do
   @moduledoc """
-  The numbers that decide how Doom moves and fights, as a `Cauldron2D.Tuning`. Defaults
+  The numbers that decide how Doom moves and fights, as a `Cauldron.Tuning`. Defaults
   are Doom's own; `config :elixir_doom, <setting>, value` moves a default, and
   `ElixirDoom.Game.init/1`'s `:tuning` option beats both.
 
@@ -23,7 +23,7 @@ defmodule ElixirDoom.Tuning do
     * `:always_run` — run without holding the run key
   """
 
-  alias Cauldron2D.Tuning
+  alias Cauldron.Tuning
 
   @spec_list [
     friction: [default: 0.90625, limits: {0.5, 0.99}, doc: "speed kept a tic on the ground"],

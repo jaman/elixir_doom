@@ -71,7 +71,7 @@ defmodule ElixirDoom.Specials.Floors do
     destination = Sectors.lowest_floor(world, index)
 
     change =
-      case Enum.find(Sectors.neighbours(world, index), &(&1.floor == destination)) do
+      case Enum.find(Sectors.neighbors(world, index), &(&1.floor == destination)) do
         nil -> nil
         model -> %{floor_picture: model.floor_picture, special: model.special}
       end

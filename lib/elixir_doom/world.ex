@@ -56,7 +56,7 @@ defmodule ElixirDoom.World do
       sides: map.sides,
       sky: level.sky,
       skill: Keyword.get(opts, :skill, 3),
-      thinkers: Cauldron2D.Thinkers.new(),
+      thinkers: Cauldron.Thinkers.new(),
       tuning: Keyword.get(opts, :tuning, ElixirDoom.Tuning.new())
     }
   end
@@ -144,7 +144,7 @@ defmodule ElixirDoom.World do
 
   @doc "The setting `key` of the world's tuning."
   @spec tuning(t(), atom()) :: term()
-  def tuning(%__MODULE__{tuning: tuning}, key), do: Cauldron2D.Tuning.get(tuning, key)
+  def tuning(%__MODULE__{tuning: tuning}, key), do: Cauldron.Tuning.get(tuning, key)
 
   @doc "Add `amount` to total `key`."
   @spec count(t(), atom(), integer()) :: t()

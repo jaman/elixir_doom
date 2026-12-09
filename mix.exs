@@ -40,15 +40,17 @@ defmodule ElixirDoom.MixProject do
 
   defp deps do
     [
-      family(:cauldron_2d, "~> 0.3.0", "../cauldron/cauldron_2d", []),
-      family(:cauldron_2d_drafter, "~> 0.3.0", "../cauldron/cauldron_2d_drafter", []),
-      family(:linocut, "~> 0.3.0", "../cauldron/linocut", override: true),
+      family(:cauldron_core, "~> 0.4.0", "../cauldron/cauldron_core", []),
+      family(:cauldron_2d, "~> 0.4.0", "../cauldron/cauldron_2d", []),
+      family(:cauldron_2d_drafter, "~> 0.4.0", "../cauldron/cauldron_2d_drafter", []),
+      family(:linocut, "~> 0.3.4", "../cauldron/linocut", override: true),
       family(:drafter, "~> 0.5.6", "../drafter", override: true),
       family(:french_curve, "~> 0.2.1", "../french_curve", override: true),
       family(:tuning_fork, "~> 0.1.13", "../tuning_fork/tuning_fork", override: true),
       family(:tuning_fork_speaker, "~> 0.1.13", "../tuning_fork/tuning_fork_speaker", []),
       family(:gamepad, "~> 0.1.0", "../gamepad", []),
-      family(:cauldron_gpu, "~> 0.3.0", "../cauldron/cauldron_gpu", []),
+      family(:cauldron_3d_scene, "~> 0.4.0", "../cauldron/cauldron_3d_scene", []),
+      family(:cauldron_gpu, "~> 0.4.0", "../cauldron/cauldron_gpu", []),
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false}
     ]

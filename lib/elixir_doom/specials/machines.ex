@@ -1,11 +1,11 @@
 defmodule ElixirDoom.Specials.Machines do
   @moduledoc """
   The world's running machines — movers, lights, switch timers — kept as
-  `Cauldron2D.Thinkers`, and which sectors a mover has taken. A sector taken by one mover
+  `Cauldron.Thinkers`, and which sectors a mover has taken. A sector taken by one mover
   is not given to another until the first is released.
   """
 
-  alias Cauldron2D.Thinkers
+  alias Cauldron.Thinkers
   alias ElixirDoom.World
 
   @doc "Start `thinker`."

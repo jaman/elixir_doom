@@ -1,6 +1,6 @@
 defmodule ElixirDoom.Render.Wash do
   @moduledoc """
-  How a player's state colours the whole picture: the palette it is drawn through (red
+  How a player's state colors the whole picture: the palette it is drawn through (red
   when hurt or berserk, gold on a pickup, green in a radiation suit) and the light table
   that replaces lighting while invulnerable or wearing light amplification goggles.
 

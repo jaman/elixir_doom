@@ -34,7 +34,7 @@ defmodule ElixirDoom.Client do
       `B` goes back
   """
 
-  @behaviour Cauldron2D.Client.Game
+  use Cauldron2D.Client.Game
 
   alias ElixirDoom.{Assets, Game, Gpu, Menu, Render, Sounds, Wad, World}
 

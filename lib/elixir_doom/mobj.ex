@@ -10,12 +10,12 @@ defmodule ElixirDoom.Mobj do
   A thing is a map with its type, position (`z` its feet), angle in radians, momentum,
   size, flags (a set of Doom's `MF_` names as atoms), health, state, and the bookkeeping
   monsters use to hunt. States come from `ElixirDoom.Info` and are run by
-  `Cauldron2D.States`; their actions by `ElixirDoom.Actions`.
+  `Cauldron.States`; their actions by `ElixirDoom.Actions`.
   """
 
+  alias Cauldron.States
   alias Cauldron2D.Sectors.Map, as: SectorMap
   alias Cauldron2D.Sectors.Move
-  alias Cauldron2D.States
   alias ElixirDoom.{Actions, Combat, Info, Items, Specials, World}
 
   @stop_speed 1 / 16

@@ -3,7 +3,7 @@ defmodule ElixirDoom.Specials.Lights do
   Sector lights that change by themselves — flickering, strobing, glowing — and lines
   that set a tagged sector's light.
 
-  `step/3` is a `Cauldron2D.Thinkers` step for a light of kind `:flash`, `:strobe` or
+  `step/3` is a `Cauldron.Thinkers` step for a light of kind `:flash`, `:strobe` or
   `:glow`.
   """
 
@@ -13,7 +13,7 @@ defmodule ElixirDoom.Specials.Lights do
   @glow_speed 8
   @strobe_bright 5
 
-  @doc "Start a random flicker in sector `index` between its light and its dimmest neighbour's."
+  @doc "Start a random flicker in sector `index` between its light and its dimmest neighbor's."
   @spec flicker(World.t(), non_neg_integer()) :: World.t()
   def flicker(world, index) do
     sector = World.sector(world, index)
@@ -50,7 +50,7 @@ defmodule ElixirDoom.Specials.Lights do
     })
   end
 
-  @doc "Start a glow in sector `index`, between its light and its dimmest neighbour's."
+  @doc "Start a glow in sector `index`, between its light and its dimmest neighbor's."
   @spec glow(World.t(), non_neg_integer()) :: World.t()
   def glow(world, index) do
     sector = World.sector(world, index)
@@ -64,8 +64,8 @@ defmodule ElixirDoom.Specials.Lights do
     })
   end
 
-  @doc "Set the light of every sector tagged `tag`: a level, or `:max_neighbour` or `:min_neighbour`."
-  @spec set_tagged(World.t(), integer(), integer() | :max_neighbour | :min_neighbour) :: World.t()
+  @doc "Set the light of every sector tagged `tag`: a level, or `:max_neighbor` or `:min_neighbor`."
+  @spec set_tagged(World.t(), integer(), integer() | :max_neighbor | :min_neighbor) :: World.t()
   def set_tagged(world, tag, level) do
     world
     |> Sectors.tagged(tag)
@@ -74,8 +74,8 @@ defmodule ElixirDoom.Specials.Lights do
     end)
   end
 
-  defp level_for(world, index, :max_neighbour), do: Sectors.max_light(world, index)
-  defp level_for(world, index, :min_neighbour), do: Sectors.min_light(world, index)
+  defp level_for(world, index, :max_neighbor), do: Sectors.max_light(world, index)
+  defp level_for(world, index, :min_neighbor), do: Sectors.min_light(world, index)
   defp level_for(_world, _index, level), do: level
 
   @doc "Start a slow strobe in every sector tagged `tag` that no mover has taken."

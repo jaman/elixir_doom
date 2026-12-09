@@ -4,7 +4,7 @@ defmodule ElixirDoom.Menu.Draw do
   in its 320 by 200 screen, stretched to the frame and kept above the status bar: the
   title, the items (the options raised to make room for the controls), the blinking
   skull, the sliders, the on and off switches, the read-this screens, the controls in
-  Doom's small font, and Doom's messages centred on the screen.
+  Doom's small font, and Doom's messages centered on the screen.
 
       ElixirDoom.Menu.Draw.draw(frame, menu, graphics, seconds)
   """
