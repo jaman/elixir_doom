@@ -2,14 +2,17 @@
 
 ## [Unreleased]
 
-### Changed
+### Breaking changes
 
 - Names use American spelling, and the old names are gone:
   - `ElixirDoom.Specials.Sectors.neighbours/2` is `neighbors/2`.
   - The light specials `:min_neighbour` and `:max_neighbour` are `:min_neighbor` and
     `:max_neighbor`.
-  - Documentation and messages use American spelling: color, center, gray, license,
-    behavior and the -ize words.
+
+### Changed
+
+- Documentation and messages use American spelling: color, center, gray, license,
+  behavior and the -ize words.
 
 ## [0.2.0]
 
